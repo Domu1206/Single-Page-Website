@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <title>AI Dress Maker Portfolio</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            background-color: #f8f9fa;
+            scroll-behavior: smooth;
+        }
+        header {
+            background: #ffffff;
+            color: #333;
+            padding: 10px 20px; /* Adjust padding as needed */
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto; /* Center the nav if a max-width is used */
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 40px; /* Adjust height as needed */
+            width: auto; /* Maintain aspect ratio */
+            margin-right: 15px; /* Space between image and text */
+        }
+        
+        .logo-text h1 {
+            margin: 0;
+            font-size: 1.5rem; /* Adjust size as needed */
+            font-weight: bold;
+            color: #333; /* Adjust text color if needed */
+        }
+        /*nav css*/
+        .nav-links {
+            display: flex;
+            align-items: center;
+            flex: 1;
+            justify-content: center;
+        }
+        
+        .nav-links a {
+            color: #007bff;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2rem; /* Adjust this value to increase font size */
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #0056b3;
+        }
+        
+        .login {
+            display: flex;
+            align-items: center;
+        }
+        
+        .login a {
+            color: #007bff;
+            font-weight: bold;
+            margin-left: 15px;
+        }
+        
+        .login-form {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #ffffff;
+            border: 1px solid #007bff;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            width: 250px;
+        }
+        
+        .login:hover .login-form {
+            display: block;
+        }
+        /*hero section*/
+        .hero {
+            position: relative;
+            height: 100vh;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px;
+            overflow: hidden;
+        }
+        
+       
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 50%;
+            color: #2f88a3;
+            padding-left: 20px;
+            padding-right: 20px;
+            
+        }
+        
+        .hero-content h1 {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #000000;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 6px rgba(6, 3, 3, 0.534); /* Enhanced text shadow for better readability */
+        }
+        
+        .hero-content p {
+            font-size: 1.5rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            text-indent: 20px;
+            padding-left: 10px;
+            border-left: 5px solid #2f88a3; /* White accent border for contrast */
+        }
+        
+        .hero-content .btn-primary {
+            display: inline-block;
+            padding: 15px 25px;
+            font-size: 1.2rem;
+            color: #000000;
+            background-color: #007bff;
+            text-decoration: none;
+            border-radius: 5px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        
+        .hero-content .btn-primary:hover {
+            background-color: #0056b3;
+            transform: scale(1.05);
+        }
+        
+        .hero-image {
+            position: relative;
+            max-width: 40%;
+            z-index: 2;
+        }
+        
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            margin-top: 50px;
+            transform: translateX(-10px); /* Move image slightly to the left */
+        }
+        
+        /*about section*/
+        .section {
+            padding: 80px 20px;
+            text-align: center;
+        }
+        .section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #000000;
+        }
+        .about {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(to right, #e0f7fa, #b9fbc0); /* Gradient background */
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* Enhanced shadow */
+            border-radius: 10px;
+            padding: 40px;
+        }
+        
+        .about .about-heading {
+            flex: 2;
+            text-align: right;
+            color: #ffffff; /* Dark teal for heading */
+            padding-right: 20px;
+        }
+        
+        .about .about-heading h2 {
+            font-size: 2.5rem;
+            margin: 0;
+            font-weight: bold;
+            background: linear-gradient(to right, #ffffff, #000000); /* Gradient text */
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .about .about-content {
+            flex: 1;
+            padding-left: 20px;
+            color: #333; /* Dark text color */
+            background: #ffffff; /* White background for content */
+            border-left: 4px solid #000000; /* Accent border */
+            border-radius: 8px;
+            padding: 20px;
+        }        
+        .about ul {
+            list-style-type: disc; /* Adds bullet points */
+            margin-left: 20px; /* Adjust as needed */
+            padding-left: 20px; /* Adjust as needed */
+            text-align: left; /* Align text to the left */
+        }
+        
+        .about li {
+            font-size: 1.2rem; /* Adjust font size if needed */
+            margin-bottom: 15px; /* Space between points */
+            line-height: 1.6; /* Improve readability */
+            color: #333; /* Text color */
+        }
+        /*project section*/
+        .projects, .testimonials, .contact {
+            background-color: #ffffff;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            padding: 40px;
+        }
+        .projects p, .testimonials p {
+            font-size: 1.2rem;
+            margin: 20px auto;
+            max-width: 800px;
+            color: #333;
+        }
+        .section {
+            padding: 60px 20px;
+            text-align: center;
+        }
+        
+        .section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: #333;
+        }
+        /*service section*/
+        .services {
+            background-color: #f4f4f4;
+        }
+        
+        .service-item {
+            display: inline-block;
+            width: calc(33.333% - 20px);
+            margin: 10px;
+            padding: 20px;
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .service-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        .service-item:nth-child(1) {
+            background-color: #07357a; 
+            color: #ffffff;
+        }
+        
+        .service-item:nth-child(2) {
+            background-color: #4caf50; /* Green */
+            color: #ffffff; 
+        }
+        
+        .service-item:nth-child(3) {
+            background-color: #07357a; 
+            color: #ffffff; 
+        }
+        
+       
+        
+        .service-item p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        /*project section*/
+        .projects img {
+            width: 100%;
+            max-width: 300px;
+            margin: 10px;
+            border-radius: 8px;
+            transition: transform 0.3s;
+        }
+        .projects img:hover {
+            transform: scale(1.05);
+        }
+        /*testinomial section*/
+        .testimonials {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .testimonial-item {
+            margin: 20px 0;
+            max-width: 600px;
+            text-align: left;
+            border-left: 4px solid #007bff;
+            padding-left: 20px;
+            font-style: italic;
+        }
+        .testimonial-item h4 {
+            margin: 10px 0 0;
+            font-weight: normal;
+            color: #333;
+        }
+        .testimonial-item span {
+            color: #007bff;
+        }
+        /*contact section*/
+        .contact-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px; /* Adjust spacing between form and image */
+        }
+        
+        .contact-form {
+            flex: 1;
+            background-color: #ffffff; /* White background for the form */
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px solid #007bff; /* Blue border */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            margin-bottom: 15px;
+        }
+        
+        .contact-image {
+            position: relative;
+            max-width: 40%;
+            z-index: 2;
+        }
+        
+        .contact-image img {
+            width: 100%;
+            height: auto;
+            margin-top: 30px;
+            transform: translateX(-10px); /* Move image slightly to the left */
+        }
+        
+        /*footer section*/
+        footer {
+            background: #ffffff;
+            color: #333;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+        }
+        footer a {
+            color: #007bff;
+            margin: 0 10px;
+            text-decoration: none;
+        }
+        footer a:hover {
+            text-decoration: underline;
+        }
+        .social-icons a {
+            margin: 0 10px;
+            font-size: 1.5rem;
+            color: #007bff;
+            text-decoration: none;
+        }
+        .social-icons a:hover {
+            color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="plogo.png" alt="Logo">
+                <div class="logo-text">
+                    <h1>AI Dress Maker</h1>
+                    </div>
+            </div>
+            <div class="nav-links">
+                <a href="#hero">Home</a>
+                <a href="#about">About Us</a>
+                <a href="#services">Services</a>
+                <a href="#projects">Projects</a>
+                <a href="#testimonials">Testimonials</a>
+                <a href="#contact">Contact</a>
+                <div class="login">
+                    <a href="#">Login</a>
+                    <div class="login-form">
+                        <form action="submit_login.php" method="post">
+                            <input type="email" name="email" placeholder="Email" required>
+                            <input type="password" name="password" placeholder="Password" required>
+                            <input type="submit" value="Login">
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+    
+
+<div id="hero" class="hero">
+    <div class="hero-content">
+        <h1>AI Dress Maker</h1>
+        <p>"Redefining Fashion with AI Technology." Create your perfect wardrobe with AI-driven designs tailored just for you.</p>
+    </div>
+    <div class="hero-image">
+        <img src="C:\Users\domus\Downloads\P1-transformed.png" alt="AI Dress Design"  width=500 height=500>
+    </div>
+</div>
+
+<section id="about" class="section about">
+    <h2>About Us</h2>
+    <ul>
+        <li>At AI Dress Maker, we blend cutting-edge artificial intelligence with fashion expertise to create bespoke clothing that fits your unique style.</li>
+        <li>Our AI-driven process ensures perfect measurements, sustainable practices, and trend-setting designs that are tailored just for you.</li>
+        <li>Our team is dedicated to revolutionizing the fashion industry by integrating advanced technology with traditional craftsmanship. From our intuitive design algorithms to our virtual fitting rooms, we strive to enhance your shopping experience and provide you with garments that not only look great but also feel exceptional.</li>
+        
+    </ul>
+</section>
+
+
+
+<section id="services" class="section services"> 
+    <h2>Our Services</h2>
+    <div class="service-item">
+        <h3>Custom AI-Generated Designs</h3>
+        <p>Using AI, we create designs that are personalized to your taste and preferences. Our algorithm analyzes trends, your body measurements, and style preferences to deliver a unique wardrobe just for you.</p>
+    </div>
+    <div class="service-item">
+        <h3>3D Virtual Fitting</h3>
+        <p>Experience your new clothes in a virtual fitting room before they are even made. Our 3D fitting service allows you to see how your custom garments will look and feel in real life.</p>
+    </div>
+    <div class="service-item">
+        <h3>Sustainable Fabric Choices</h3>
+        <p>We prioritize sustainability by selecting eco-friendly fabrics and utilizing AI to minimize waste during the cutting and sewing processes.</p>
+    </div>
+</section>
+
+
+<section id="projects" class="section projects">
+    <h2>Our Projects</h2>
+    <div>
+        <img src="C:\Users\domus\OneDrive\Pictures\Screenshots\aidress.png" alt="AI Dress Design 1">
+        <img src="C:\Users\domus\Downloads\p22_1723276971766.png" alt="AI Dress Design 2">
+        <img src="C:\Users\domus\OneDrive\Pictures\Screenshots\p33.png" alt="AI Dress Design 3">
+        <i class="bi bi-arrow-right fs-3"></i>
+    </div>
+</section>
+
+<section id="testimonials" class="section testimonials">
+    <h2>What Our Users Say</h2>
+    <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <div class="testimonial-item">
+                    <p>"AI Dress Maker has revolutionized the way I shop for clothes. The fit is always perfect, and the designs are stunning!"</p>
+                    <h4>- <span>@fashionlover</span></h4>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="testimonial-item">
+                    <p>"I love the 3D fitting feature. It gives me confidence that the clothes will look great before I even order them."</p>
+                    <h4>- <span>@virtualstylist</span></h4>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="testimonial-item">
+                    <p>"Sustainable fashion is important to me, and AI Dress Maker delivers on both style and sustainability."</p>
+                    <h4>- <span>@ecofashionista</span></h4>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+        <ul class="carousel-indicators">
+            <li data-bs-target="#testimonialCarousel" data-bs-slide-to="0" class="active"></li>
+            <li data-bs-target="#testimonialCarousel" data-bs-slide-to="1"></li>
+            <li data-bs-target="#testimonialCarousel" data-bs-slide-to="2"></li>
+        </ul>
+    </div>
+</section>
+
+
+
+<section id="contact" class="section contact">
+    <div class="contact-container">
+        <div class="contact-form">
+            <h2>Contact Us</h2>
+            <form action="submit_form.php" method="post">
+                <input type="text" name="name" placeholder="Your Name" required>
+                <input type="email" name="email" placeholder="Your Email" required>
+                <textarea name="message" rows="4" placeholder="Your Message" required></textarea>
+                <input type="submit" value="Send Message">
+            </form>
+        </div>
+        <div class="contact-image">
+            <img src="C:\Users\domus\Downloads\Designer.png" alt="Contact Image">
+        </div>
+    </div>
+</section>
+
+    <footer>
+        <p>Connect with us on</p>
+        <div class="social-icons">
+            <a href="https://twitter.com/AI@DressMaker/" target="_blank"><i class="bi bi-twitter"></i></a>
+            <a href="https://instagram.com/AI@DressMaker/" target="_blank"><i class="bi bi-instagram"></i></a>
+            <a href="https://linkedin.com/in/yourAI@DressMaker?ViewAsMember=TRUE" target="_blank"><i class="bi bi-linkedin"></i></a>
+        </div>
+        <p>&copy; 2024 AI Dress Maker. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        var myCarousel = document.querySelector('#testimonialCarousel');
+        var carousel = new bootstrap.Carousel(myCarousel, {
+            interval: 3000, // 2000 milliseconds = 2 seconds
+            ride: 'carousel'
+        });
+    </script>
+    
+</body>
+</html>
